@@ -8,16 +8,23 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "openmeteo": "tsx apishki/openmeteo.ts"
+    "openmeteo": "tsx apishki/openmeteo.ts",
+    "grid": "tsx apishki/grid.ts",
+    "historical": "tsx apishki/openmeteo_historical.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.10",
     "eslint": "^10.13.0",
     "prettier": "^3.9.10",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "h3-js": "^4.5.0",
     "openmeteo": "^1.2.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

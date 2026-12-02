@@ -2,4 +2,7 @@ effiss.js
 nasafirms.js
 accuweather.js
 .env
-
+./datasets/
+./datasets/*
+MNE.geojson
+coordinates.json

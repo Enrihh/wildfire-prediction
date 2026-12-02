@@ -7,7 +7,12 @@ import { fetchWeatherApi } from "openmeteo";
 const params = {
 	latitude: lat,
 	longitude: lng,
-	hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "precipitation_probability", "precipitation", "rain", "snowfall", "showers", "snow_depth", "weather_code", "surface_pressure", "cloud_cover", "cloud_cover_low", "cloud_cover_mid", "cloud_cover_high", "evapotranspiration", "vapour_pressure_deficit", "wind_speed_10m", "wind_speed_80m", "wind_direction_10m", "wind_direction_80m", "wind_gusts_10m", "temperature_80m", "soil_temperature_0cm", "soil_temperature_6cm", "soil_moisture_0_to_1cm", "soil_moisture_1_to_3cm", "soil_moisture_3_to_9cm", "uv_index", "sunshine_duration", "is_day", "cape", "convective_inhibition"],
+	hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "precipitation_probability",
+                 "precipitation", "rain", "snowfall", "showers", "snow_depth", "weather_code", "surface_pressure",
+                 "cloud_cover", "cloud_cover_low", "cloud_cover_mid", "cloud_cover_high", "evapotranspiration", "vapour_pressure_deficit",
+                 "wind_speed_10m", "wind_speed_80m", "wind_direction_10m", "wind_direction_80m", "wind_gusts_10m", "temperature_80m", "soil_temperature_0cm",
+                 "soil_temperature_6cm", "soil_moisture_0_to_1cm", "soil_moisture_1_to_3cm", "soil_moisture_3_to_9cm", "uv_index", "sunshine_duration", "is_day", "cape", "convective_inhibition"],
+        forecast_days: 1
 };
 const url = "https://api.open-meteo.com/v1/forecast";
 const responses = await fetchWeatherApi(url, params);
@@ -73,6 +78,7 @@ const weatherData = {
 };
 
 // The 'weatherData' object now contains a simple structure, with arrays of datetimes and weather information
-console.log("\nHourly data:\n", weatherData.hourly)
+console.log("\nHourly data:\n", weatherData.hourly);
 
+console.log(Object.keys(weatherData.hourly));
 
