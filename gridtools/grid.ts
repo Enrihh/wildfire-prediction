@@ -1,4 +1,3 @@
-import fs from 'node:fs/promises';
 import {
   polygonToCells,
   cellToLatLng,
@@ -7,31 +6,22 @@ import {
   UNITS
 } from 'h3-js';
 
-import type { GridPoint, GridOptions } from './types/geotypes';
+import type { GridPoint, GridOptions, CountryGeoJSON } from './types/geotypes';
 
 // Accepts a GeoJSON Feature or Geometry directly
 export function generateGrid(
-  featureOrGeometry: any,
+  feature: CountryGeoJSON,
   options: GridOptions
 ): GridPoint[] {
   const { resolution } = options;
-  const geometry = featureOrGeometry.geometry ?? featureOrGeometry;
+  const geometry = feature.geometry ?? feature;
 
-  if (!geometry || !geometry.coordinates) {
+  if (!geometry?.coordinates) {
     throw new Error('Invalid GeoJSON geometry');
   }
 
-  let cells: string[] = [];
-
-  if (geometry.type === 'Polygon') {
-    cells = polygonToCells(geometry.coordinates, resolution, true);
-  } else if (geometry.type === 'MultiPolygon') {
-    for (const polygonCoords of geometry.coordinates) {
-      cells.push(...polygonToCells(polygonCoords, resolution, true));
-    }
-  } else {
-    throw new Error(`Unsupported geometry type: ${geometry.type}`);
-  }
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  const cells = polygons.flatMap((polygon) => polygonToCells(polygon, resolution, true));
 
   return cells.map((cell) => {
     const [lat, lng] = cellToLatLng(cell);
@@ -48,21 +38,21 @@ export function getGridInfo(resolution: number) {
 }
 
 // --- Execution ---
-const raw = await fs.readFile('MNE.geojson', 'utf-8');
+
+import { writeFile, readFile } from 'node:fs/promises';
+
+const raw = await readFile('MNE.geojson', 'utf-8');
 const geojson = JSON.parse(raw);
 const options: GridOptions = { resolution: 9 }; // ~920k cells at res 10; res 8 is ~18k cells
 
 const features = geojson.type === 'FeatureCollection' ? geojson.features : [geojson];
-const gridPoints: GridPoint[] = [];
 
-for (const feature of features) {
-  gridPoints.push(...generateGrid(feature, options));
-}
+const gridPoints = features.flatMap((feature) => generateGrid(feature, options));
+
 
 console.log(`Generated ${gridPoints.length} cells`, gridPoints.slice(0, 5));
 console.log(getGridInfo(9))
 
-import { writeFile } from 'node:fs/promises';
 try {
   await writeFile('coordinates.json', JSON.stringify(gridPoints));
   console.log('File saved!');

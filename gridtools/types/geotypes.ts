@@ -1,11 +1,9 @@
 import type {
   Feature,
-  Polygon,
-  MultiPolygon
 } from 'geojson';
 
 // Входная геометрия страны
-export type CountryGeoJSON = Feature<Polygon | MultiPolygon>;
+export type CountryGeoJSON = Feature;
 
 // Координаты центра ячейки
 export interface GridPoint {
