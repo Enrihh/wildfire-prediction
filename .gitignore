@@ -6,3 +6,4 @@ accuweather.js
 ./datasets/*
 MNE.geojson
 coordinates.json
+node_modules/
