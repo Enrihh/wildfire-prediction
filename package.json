@@ -9,8 +9,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "openmeteo": "tsx apishki/openmeteo.ts",
-    "grid": "tsx apishki/grid.ts",
-    "historical": "tsx apishki/openmeteo_historical.ts"
+    "grid": "tsx gridtools/grid.ts",
+    "historical": "tsx apishki/opnmt_test_hist.ts"
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
